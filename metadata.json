@@ -1,0 +1,6 @@
+{
+  "name": "Rayo Label",
+  "description": "An elegant, premium ecommerce shopping prototype for Rayo Label, featuring an immersive product catalog, responsive filters, local storage persistence, a customized orange-accent styling harmonizer, and high-fashion editorial aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
