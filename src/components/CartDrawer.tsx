@@ -14,7 +14,7 @@ interface CartDrawerProps {
   onUpdateQuantity: (id: string, delta: number) => void;
   onRemoveItem: (id: string) => void;
   onClearCart: () => void;
-  currency: 'USD' | 'EUR' | 'GBP';
+  currency: 'NGN' | 'USD' | 'EUR' | 'GBP';
 }
 
 export default function CartDrawer({
@@ -51,20 +51,23 @@ export default function CartDrawer({
   if (!isOpen) return null;
 
   const currencySymbols = {
+    NGN: '₦',
     USD: '$',
     EUR: '€',
     GBP: '£',
   };
 
-  const getPriceAndSymbol = (priceUSD: number) => {
+  const getPriceAndSymbol = (priceNGN: number) => {
     switch (currency) {
-      case 'EUR':
-        return `€${Math.round(priceUSD * 0.92)}`;
-      case 'GBP':
-        return `£${Math.round(priceUSD * 0.8)}`;
       case 'USD':
+        return `$${Math.round(priceNGN / 1500)}`;
+      case 'EUR':
+        return `€${Math.round((priceNGN / 1500) * 0.92)}`;
+      case 'GBP':
+        return `£${Math.round((priceNGN / 1500) * 0.8)}`;
+      case 'NGN':
       default:
-        return `$${priceUSD}`;
+        return `₦${priceNGN.toLocaleString()}`;
     }
   };
 
@@ -74,14 +77,14 @@ export default function CartDrawer({
   };
 
   // Convert for calculations
-  const subtotalUSD = calculateSubtotal();
-  const packagingCostUSD = signaturePackaging === 'orange_box' ? 15 : 0;
-  const subtotalWithPackagingUSD = subtotalUSD + packagingCostUSD;
+  const subtotalNGN = calculateSubtotal();
+  const packagingCostNGN = signaturePackaging === 'orange_box' ? 22500 : 0;
+  const subtotalWithPackagingNGN = subtotalNGN + packagingCostNGN;
 
-  // Let's set a free shipping cap at $250
-  const freeShippingThresholdUSD = 250;
-  const deliveryCostUSD = subtotalWithPackagingUSD >= freeShippingThresholdUSD ? 0 : 35;
-  const totalUSD = subtotalWithPackagingUSD + deliveryCostUSD;
+  // Let's set a free shipping cap at ₦375,000
+  const freeShippingThresholdNGN = 375000;
+  const deliveryCostNGN = subtotalWithPackagingNGN >= freeShippingThresholdNGN ? 0 : 52500;
+  const totalNGN = subtotalWithPackagingNGN + deliveryCostNGN;
 
   const handleInputChange = (field: keyof typeof shippingDetails, value: string) => {
     setShippingDetails({
@@ -182,17 +185,17 @@ export default function CartDrawer({
                 <>
                   {/* Free shipping banner progress indicator */}
                   <div className="bg-orange-50 border border-orange-100 p-3 rounded-xs flex items-center justify-between gap-3 text-xs text-zinc-700 font-light tracking-wide">
-                    {subtotalWithPackagingUSD >= freeShippingThresholdUSD ? (
+                    {subtotalWithPackagingNGN >= freeShippingThresholdNGN ? (
                       <div className="flex items-center gap-1.5 font-medium text-orange-700">
                         <Sparkles size={13} className="animate-pulse" />
                         <span>Eligible for Complimentary Premium Shipping</span>
                       </div>
                     ) : (
                       <div className="flex-1">
-                        Spend <span className="font-mono font-semibold">{getPriceAndSymbol(freeShippingThresholdUSD - subtotalWithPackagingUSD)}</span> more for <strong>complimentary shipping</strong>.
+                        Spend <span className="font-mono font-semibold">{getPriceAndSymbol(freeShippingThresholdNGN - subtotalWithPackagingNGN)}</span> more for <strong>complimentary shipping</strong>.
                       </div>
                     )}
-                    <Truck size={14} className="text-orange-600 flex-shrink-0" />
+                    <Truck size={14} className="text-orange-600 shrink-0" />
                   </div>
 
                   {/* Cart scrollable items sequence */}
@@ -405,7 +408,7 @@ export default function CartDrawer({
                     <span className="font-semibold text-zinc-900 uppercase flex items-center gap-1.5">
                       Rayo Signature Orange Box
                     </span>
-                    <span className="font-mono text-orange-600 font-bold">{getPriceAndSymbol(15)}</span>
+                    <span className="font-mono text-orange-600 font-bold">{getPriceAndSymbol(22500)}</span>
                   </div>
                   <p className="text-zinc-600 text-[10px] leading-relaxed font-light">
                     Handcrafted heavy rigid paperboard box in our proprietary vibrant orange hue, secured with charcoal flat cotton woven tapes, lined with scented protective sheets. Perfect for gifting.
@@ -479,7 +482,7 @@ export default function CartDrawer({
                       type="text"
                       required
                       maxLength={19}
-                      className="w-full border border-zinc-200 rounded-xs p-3 pl-11 font-mono tracking-[0.1em] text-zinc-900 bg-white"
+                      className="w-full border border-zinc-200 rounded-xs p-3 pl-11 font-mono tracking-widest text-zinc-900 bg-white"
                       placeholder="4000 1234 5678 9010"
                     />
                     <CreditCard size={15} className="absolute left-4 top-3.5 text-zinc-400" />
@@ -512,7 +515,7 @@ export default function CartDrawer({
                 </div>
 
                 <div className="flex items-center gap-2.5 text-emerald-600 font-medium bg-emerald-50 border border-emerald-100 p-3 rounded-xs text-[10px]">
-                  <Lock size={12} className="flex-shrink-0" />
+                  <Lock size={12} className="shrink-0" />
                   <span>AES-256 Bit Socket Layer Secured Prototypes Protection.</span>
                 </div>
 
@@ -543,7 +546,7 @@ export default function CartDrawer({
               
               {/* Checkout animated success circle wrapper */}
               <div className="w-16 h-16 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center mx-auto text-orange-600 animate-bounce">
-                <Check size={28} className="stroke-[3]" />
+                <Check size={28} className="stroke-3" />
               </div>
 
               <div className="space-y-2">
@@ -574,7 +577,7 @@ export default function CartDrawer({
                 )}
                 <div className="flex justify-between items-baseline border-t border-dashed border-zinc-200 pt-2 text-xs font-sans">
                   <span className="text-zinc-500 font-light lowercase">invoice total paid:</span>
-                  <span className="font-mono font-bold text-zinc-950">{getPriceAndSymbol(totalUSD)}</span>
+                  <span className="font-mono font-bold text-zinc-950">{getPriceAndSymbol(totalNGN)}</span>
                 </div>
               </div>
 
@@ -604,23 +607,23 @@ export default function CartDrawer({
             <div className="space-y-2 text-xs font-sans">
               <div className="flex justify-between text-zinc-500 font-light">
                 <span>Value Subtotal:</span>
-                <span className="font-mono">{getPriceAndSymbol(subtotalUSD)}</span>
+                <span className="font-mono">{getPriceAndSymbol(subtotalNGN)}</span>
               </div>
               {signaturePackaging === 'orange_box' && (
                 <div className="flex justify-between text-zinc-500 font-light">
                   <span className="flex items-center gap-1">🍊 Upgraded Box:</span>
-                  <span className="font-mono">{getPriceAndSymbol(packagingCostUSD)}</span>
+                  <span className="font-mono">{getPriceAndSymbol(packagingCostNGN)}</span>
                 </div>
               )}
               <div className="flex justify-between text-zinc-500 font-light">
                 <span>Carbon-Neutral Dispatch:</span>
                 <span className="font-mono">
-                  {deliveryCostUSD === 0 ? 'Free' : getPriceAndSymbol(deliveryCostUSD)}
+                  {deliveryCostNGN === 0 ? 'Free' : getPriceAndSymbol(deliveryCostNGN)}
                 </span>
               </div>
               <div className="flex justify-between text-zinc-950 font-semibold text-sm border-t border-zinc-200/50 pt-2">
                 <span>Invoice Total:</span>
-                <span className="font-mono text-orange-600">{getPriceAndSymbol(totalUSD)}</span>
+                <span className="font-mono text-orange-600">{getPriceAndSymbol(totalNGN)}</span>
               </div>
             </div>
 

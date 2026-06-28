@@ -12,7 +12,7 @@ interface ProductModalProps {
   product: Product;
   isOpen: boolean;
   onClose: () => void;
-  currency: 'USD' | 'EUR' | 'GBP';
+  currency: 'NGN' | 'USD' | 'EUR' | 'GBP';
   onAddToBag: (product: Product, selectedColor: ColorSwatch, selectedSize: string) => void;
   isWishlisted: boolean;
   onToggleWishlist: () => void;
@@ -42,15 +42,17 @@ export default function ProductModal({
 
   if (!isOpen) return null;
 
-  const getPriceAndSymbol = (priceUSD: number) => {
+  const getPriceAndSymbol = (priceNGN: number) => {
     switch (currency) {
-      case 'EUR':
-        return `€${Math.round(priceUSD * 0.92)}`;
-      case 'GBP':
-        return `£${Math.round(priceUSD * 0.8)}`;
       case 'USD':
+        return `$${Math.round(priceNGN / 1500)}`;
+      case 'EUR':
+        return `€${Math.round((priceNGN / 1500) * 0.92)}`;
+      case 'GBP':
+        return `£${Math.round((priceNGN / 1500) * 0.8)}`;
+      case 'NGN':
       default:
-        return `$${priceUSD}`;
+        return `₦${priceNGN.toLocaleString()}`;
     }
   };
 
@@ -124,7 +126,7 @@ export default function ProductModal({
                   id={`thumb-image-${i}`}
                   key={imgUrl}
                   onClick={() => setActiveImage(imgUrl)}
-                  className={`w-14 h-18 sm:w-16 sm:h-20 flex-shrink-0 border bg-white overflow-hidden rounded-xs transition-all ${
+                  className={`w-14 h-18 sm:w-16 sm:h-20 shrink-0 border bg-white overflow-hidden rounded-xs transition-all ${
                     activeImage === imgUrl ? 'border-orange-600 scale-102 ring-1 ring-orange-600' : 'border-zinc-200 hover:border-zinc-400'
                   }`}
                 >
@@ -134,7 +136,7 @@ export default function ProductModal({
             </div>
 
             {/* Main Full Scale Viewer */}
-            <div className="flex-1 aspect-[3/4] sm:aspect-square md:aspect-[3/4] bg-zinc-200 overflow-hidden rounded-xs relative">
+            <div className="flex-1 aspect-3/4 sm:aspect-square md:aspect-3/4 bg-zinc-200 overflow-hidden rounded-xs relative">
               <img
                 src={activeImage}
                 alt={product.name}
@@ -312,7 +314,7 @@ export default function ProductModal({
               <ul className="text-[11px] text-zinc-600 font-light space-y-2 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                 {product.highlights.map((highlight, index) => (
                   <li id={`highlight-li-${index}`} key={index} className="flex items-start gap-2">
-                    <span className="text-orange-600 mt-0.5"><Check size={11} className="stroke-[3]" /></span>
+                    <span className="text-orange-600 mt-0.5"><Check size={11} className="stroke-3" /></span>
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -380,7 +382,7 @@ export default function ProductModal({
                 </button>
                 {openSection === 'shipping' && (
                   <div className="p-4 bg-white text-xs space-y-2.5 border-t border-zinc-100 tracking-wide text-zinc-600 leading-relaxed max-h-[170px] overflow-y-auto">
-                    <p className="flex items-center gap-1.5"><Truck size={12} className="text-orange-600" /> Complimentary carbon-neutral courier shipment on worldwide orders over $250.</p>
+                    <p className="flex items-center gap-1.5"><Truck size={12} className="text-orange-600" /> Complimentary carbon-neutral courier shipment on worldwide orders over {getPriceAndSymbol(375000)}.</p>
                     <p><strong>Courier Delivery:</strong> 2 to 4 business days in sustainable signature packaging.</p>
                     <p><strong>Returns:</strong> Complimentary hand-collect returns within 14 calendar days of shipping receipt.</p>
                   </div>

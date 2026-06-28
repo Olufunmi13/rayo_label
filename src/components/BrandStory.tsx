@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { Sparkles, Globe, Shield, Leaf, Heart, ArrowRight } from 'lucide-react';
-import { BRAND_MANIFESTO } from '../data';
+import { BRAND_MANIFESTO, HERO_IMAGE } from '../data';
 
 export default function BrandStory() {
   const [activeMaterial, setActiveMaterial] = useState<'silk' | 'wool' | 'leather' | 'cellulose'>('silk');
@@ -94,7 +94,7 @@ export default function BrandStory() {
           {/* Right Column: Visual image placeholder overlay */}
           <div className="lg:col-span-6 relative aspect-video sm:aspect-square md:aspect-4/3 rounded-sm overflow-hidden bg-zinc-800 border border-zinc-800 shadow-2xl">
             <img
-              src="/src/assets/images/rayo_hero_1782149774331.jpg"
+              src={HERO_IMAGE}
               alt="Model pose"
               className="absolute inset-0 w-full h-full object-cover opacity-90 transition-all duration-500 hover:scale-103"
               referrerPolicy="no-referrer"

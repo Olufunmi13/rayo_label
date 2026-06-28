@@ -9,7 +9,7 @@ import { Product, ColorSwatch } from '../types';
 
 interface ProductCardProps {
   product: Product;
-  currency: 'USD' | 'EUR' | 'GBP';
+  currency: 'NGN' | 'USD' | 'EUR' | 'GBP';
   onViewDetails: (product: Product) => void;
   onAddToBag: (product: Product, selectedColor: ColorSwatch, selectedSize: string) => void;
   isWishlisted: boolean;
@@ -27,15 +27,17 @@ const ProductCard: React.FC<ProductCardProps> = ({
   const [selectedColor, setSelectedColor] = useState<ColorSwatch>(product.swatches[0]);
   const [isHovered, setIsHovered] = useState(false);
 
-  const getPriceAndSymbol = (priceUSD: number) => {
+  const getPriceAndSymbol = (priceNGN: number) => {
     switch (currency) {
-      case 'EUR':
-        return `€${Math.round(priceUSD * 0.92)}`;
-      case 'GBP':
-        return `£${Math.round(priceUSD * 0.8)}`;
       case 'USD':
+        return `$${Math.round(priceNGN / 1500)}`;
+      case 'EUR':
+        return `€${Math.round((priceNGN / 1500) * 0.92)}`;
+      case 'GBP':
+        return `£${Math.round((priceNGN / 1500) * 0.8)}`;
+      case 'NGN':
       default:
-        return `$${priceUSD}`;
+        return `₦${priceNGN.toLocaleString()}`;
     }
   };
 
@@ -47,7 +49,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image Stage */}
-      <div className="relative aspect-[3/4] bg-zinc-100 overflow-hidden rounded-xs">
+      <div className="relative aspect-3/4 bg-zinc-100 overflow-hidden rounded-xs">
         
         {/* Floating Exclusive Tags */}
         {product.tag && (

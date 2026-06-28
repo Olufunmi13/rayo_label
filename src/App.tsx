@@ -22,7 +22,7 @@ export default function App() {
     "shop" | "harmonizer" | "manifesto"
   >("shop");
   const [currency, setCurrency] = useState<"NGN" | "USD" | "EUR" | "GBP">(
-    "USD",
+    "NGN",
   );
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<Product[]>([]);
@@ -193,15 +193,17 @@ export default function App() {
 
   const filteredList = getFilteredProducts();
 
-  const getPriceAndSymbol = (priceUSD: number) => {
+  const getPriceAndSymbol = (priceNGN: number) => {
     switch (currency) {
-      case "EUR":
-        return `€${Math.round(priceUSD * 0.92)}`;
-      case "GBP":
-        return `£${Math.round(priceUSD * 0.8)}`;
       case "USD":
+        return `$${Math.round(priceNGN / 1500)}`;
+      case "EUR":
+        return `€${Math.round((priceNGN / 1500) * 0.92)}`;
+      case "GBP":
+        return `£${Math.round((priceNGN / 1500) * 0.8)}`;
+      case "NGN":
       default:
-        return `$${priceUSD}`;
+        return `₦${priceNGN.toLocaleString()}`;
     }
   };
 
@@ -267,7 +269,7 @@ export default function App() {
                 </div>
 
                 {/* Left Floating Text */}
-                <div className="absolute bottom-6 left-6 sm:bottom-12 sm:left-12 pointer-events-none select-none">
+                <div className="absolute bottom-24 left-6 sm:bottom-32 sm:left-12 pointer-events-none select-none">
                   <p className="text-[10px] pr-1 tracking-[0.4em] font-bold text-zinc-400 mb-1 uppercase font-mono">
                     Summer / 26
                   </p>

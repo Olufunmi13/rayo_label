@@ -106,17 +106,17 @@ export default function StyleHarmonizer({
     coatColor, innerColor, pantsColor, bagColor, accessoryColor
   ]);
 
-  const getPriceAndSymbol = (priceUSD: number) => {
+  const getPriceAndSymbol = (priceNGN: number) => {
     switch (currency) {
-      case 'NGN':
-        return `₦${Math.round(priceUSD * 0.78)}`;
-      case 'EUR':
-        return `€${Math.round(priceUSD * 0.92)}`;
-      case 'GBP':
-        return `£${Math.round(priceUSD * 0.8)}`;
       case 'USD':
+        return `$${Math.round(priceNGN / 1500)}`;
+      case 'EUR':
+        return `€${Math.round((priceNGN / 1500) * 0.92)}`;
+      case 'GBP':
+        return `£${Math.round((priceNGN / 1500) * 0.8)}`;
+      case 'NGN':
       default:
-        return `$${priceUSD}`;
+        return `₦${priceNGN.toLocaleString()}`;
     }
   };
 

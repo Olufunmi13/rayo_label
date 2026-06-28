@@ -1,6 +1,10 @@
 import { Product } from './types';
+import rayoHero from './assets/images/rayo_hero_1782149774331.jpg';
+import rayoCoat from './assets/images/rayo_coat_1782149804399.jpg';
+import rayoBag from './assets/images/rayo_bag_1782149788702.jpg';
+import rayoSunglasses from './assets/images/rayo_sunglasses_1782149818551.jpg';
 
-export const HERO_IMAGE = '/src/assets/images/rayo_hero_1782149774331.jpg';
+export const HERO_IMAGE = rayoHero;
 
 export const PRODUCTS: Product[] = [
   {
@@ -9,9 +13,9 @@ export const PRODUCTS: Product[] = [
     description: 'A luxurious two piece set, lined with high-luminance Rayo Signature akwete design. Designed to flow elegantly and whisper luxury with every step.',
     category: 'apparel',
     price: 150000,
-    primaryImage: '/src/assets/images/rayo_coat_1782149804399.jpg',
+    primaryImage: rayoCoat,
     secondaryImages: [
-      '/src/assets/images/rayo_hero_1782149774331.jpg',
+      rayoHero,
       'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop'
     ],
     swatches: [
@@ -37,8 +41,8 @@ export const PRODUCTS: Product[] = [
     name: 'The Sol Leather Bag',
     description: 'Top class and timeless piece.',
     category: 'bags',
-    price: 480,
-    primaryImage: '/src/assets/images/rayo_bag_1782149788702.jpg',
+    price: 720000,
+    primaryImage: rayoBag,
     secondaryImages: [
       'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=600&auto=format&fit=crop'
     ],
@@ -67,8 +71,8 @@ export const PRODUCTS: Product[] = [
     name: 'Bubu',
     description: 'Hyper-structured bold geometric sunglasses carved by CNC mechanics from Italian cellulose acetate. Armed with custom sunset orange high-index lenses that filter glare with spectacular warm ambiance.',
     category: 'accessories',
-    price: 195,
-    primaryImage: '/src/assets/images/rayo_sunglasses_1782149818551.jpg',
+    price: 292500,
+    primaryImage: rayoSunglasses,
     secondaryImages: [
       'https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=600&auto=format&fit=crop'
     ],
@@ -96,8 +100,8 @@ export const PRODUCTS: Product[] = [
     name: 'Mulberry Silk Slip Dress',
     description: 'A striking bias-cut midi dress spun from liquid drape mulberry silk. Embellished with cross-back micro straps and styled with a draped cowl neck for a cascading silhouette.',
     category: 'apparel',
-    price: 310,
-    primaryImage: '/src/assets/images/rayo_bag_1782149788702.jpg',
+    price: 465000,
+    primaryImage: rayoBag,
     secondaryImages: [
       'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?q=80&w=600&auto=format&fit=crop'
     ],
@@ -125,8 +129,8 @@ export const PRODUCTS: Product[] = [
     name: 'Ribbed Knit Mock Neck',
     description: 'A classic elevated wardrobe foundation, crafted in heavy-gauge ribbed knit with an architectural mock neck and structural side notches. Seamless fit with an energizing aesthetic.',
     category: 'apparel',
-    price: 150,
-    primaryImage: '/src/assets/images/rayo_sunglasses_1782149818551.jpg',
+    price: 225000,
+    primaryImage: rayoSunglasses,
     secondaryImages: [
       'https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=600&auto=format&fit=crop'
     ],
@@ -154,8 +158,8 @@ export const PRODUCTS: Product[] = [
     name: 'Sculpt Wide-Leg Trousers',
     description: 'Immaculately tailored high-waisted wide-leg trousers cut from premium structural twill. Clean pressed pleats create long visual lines and a sophisticated minimalist silhouette.',
     category: 'apparel',
-    price: 280,
-    primaryImage: '/src/assets/images/rayo_sunglasses_1782149818551.jpg',
+    price: 420000,
+    primaryImage: rayoSunglasses,
     secondaryImages: [
       'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop'
     ],
@@ -183,8 +187,8 @@ export const PRODUCTS: Product[] = [
     name: 'Suede Pointed Mules',
     description: 'Avant-garde flat slip-on mules handcrafted in ultra-soft premium kid suede. Accented with a sculptural block heel clad in Rayo’s high-gloss bright sunset orange lacquer.',
     category: 'accessories',
-    price: 340,
-    primaryImage: '/src/assets/images/rayo_sunglasses_1782149818551.jpg',
+    price: 510000,
+    primaryImage: rayoSunglasses,
     secondaryImages: [
       'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=600&auto=format&fit=crop'
     ],
@@ -212,8 +216,8 @@ export const PRODUCTS: Product[] = [
     name: 'The Horizon Silk Scarf',
     description: 'A lightweight sheer scarf woven from liquid satin finished silk, showcasing a custom graphic representation of sunset horizons, rich warmth, and architectural ray shadows.',
     category: 'accessories',
-    price: 120,
-    primaryImage: '/src/assets/images/rayo_sunglasses_1782149818551.jpg',
+    price: 180000,
+    primaryImage: rayoSunglasses,
     secondaryImages: [
       'https://images.unsplash.com/photo-1582293001029-e0b53efd3d4d?q=80&w=600&auto=format&fit=crop'
     ],
